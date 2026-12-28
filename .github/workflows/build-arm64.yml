@@ -26,6 +26,6 @@ jobs:
           cargo test -p pibuz -p qbz-models
           cargo test -p qbz-app settings::
       - name: build
-        run: cargo build --release -p pibuz
+        run: cargo deb
       - uses: actions/upload-artifact@v4
-        with: { name: pibuz-aarch64-testbuild, path: target/release/pibuz }
+        with: { name: pibuz-aarch64-deb, path: target/release/*.deb }
